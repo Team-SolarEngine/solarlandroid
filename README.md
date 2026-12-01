@@ -9,7 +9,7 @@
 A FNF Launcher for Android and based of Solar Launcher! Seperate codebase, same functionalities, but less features. You can do exactly what you want in SLDesktop to SLDroid! ... *just with a little less features*
 
 > [!NOTE]
-> Shizuku parts of the code is assisted with AI. It wouldn't be possible without it, and SLD wouldn't even have it's listed functionality about it.
+> Some of the Shizuku parts of the code are assisted with AI. It wouldn't be possible without it, and SLD wouldn't even have it's listed functionality as well.
 
 ## Requirements
 You will need to use [Shizuku](https://shizuku.rikka.app/) **If you are using Android version 11 and above**. Android has heavily restrct apps interacting with your folders, so this is the best way to interact with your file system.
