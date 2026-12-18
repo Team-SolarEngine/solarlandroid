@@ -15,6 +15,7 @@
     import ModsSection from "../components/popup/ModsSection.svelte";
     import Download from "../components/popup/Download.svelte";
     import Error from "../components/popup/Error.svelte";
+    import EngineDownload from "../components/popup/EngineDownload.svelte";
 
     let current_page = $state("instances");
 
@@ -53,6 +54,12 @@
         error_log: ""
     })
     setContext('error', (dat: any) => { evar = dat })
+
+    let edvar = $state({
+        open: false,
+    })
+    setContext('engineDownload', (dat: any) => { edvar = dat })
+    const openEngineDownload: any = getContext('engineDownload')
 
     let local_instnace = $state({
         open: false,
@@ -139,7 +146,11 @@
 
     {#if current_page == "instances"}
         <div in:fly={fly_in} out:fly={fly_out} style="position: fixed; right: 0; bottom: 0; padding: 24px; margin-bottom: 6rem;">
-            <button class="circle extra" onclick={() => addInstance({open: true})}><i>add</i></button>
+            <button class="circle extra"><i>arrow_upward</i></button>
+            <menu class="top no-wrap" style="transform: translateX(-145px) translateY(-90px);">
+                <li onclick={() => addInstance({open: true})}><i>add</i> Add Local</li>
+                <li onclick={() => openEngineDownload({open: true})}><i>language</i> Download Engine APK</li>
+            </menu>
         </div>
     {/if}
 
@@ -155,3 +166,4 @@
 <ModsSection bind:msvar />
 <Download bind:dlpvar />
 <Error bind:evar />
+<EngineDownload bind:edvar />
