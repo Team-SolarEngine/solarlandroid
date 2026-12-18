@@ -41,6 +41,7 @@
         targetted_path: "",
         download_name: "",
         file_name: "",
+        is_a_zip: true,
     })
     setContext('download', (dat: any) => { dlpvar = dat })
 

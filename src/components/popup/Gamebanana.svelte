@@ -82,6 +82,7 @@
             targetted_path,
             download_name: gb_name,
             file_name: selected_file_name,
+            is_a_zip: true,
         })
     }
 

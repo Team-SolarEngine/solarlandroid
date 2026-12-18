@@ -12,6 +12,7 @@
         targetted_path: string;
         download_name: string;
         file_name?: string;
+        is_a_zip: boolean;
     };
 
     let { dlpvar = $bindable<DownloadVars>() } = $props()
@@ -52,8 +53,12 @@
 
             const name = fileName();
             const temp_path = `${await downloadDir()}/solarlandroid-${Date.now()}-${name}`;
-            const relative = dlpvar.targetted_path.split("/").filter(Boolean).join("/");
-            const final_dir = `${await homeDir()}/${relative}/mods`;
+            let final_dir = ``;
+
+            if (dlpvar.is_a_zip) {
+                const relative = dlpvar.targetted_path.split("/").filter(Boolean).join("/");
+                final_dir = `${await homeDir()}/${relative}/mods`;
+            }
 
             status = "Downloading...";
             await download(dlpvar.url, temp_path, ({ progressTotal, total, transferSpeed }) => {
@@ -66,10 +71,12 @@
                 bytes_per_second = transferSpeed;
             });
 
-            status = "Unzipping...";
-            await invoke("shizuku_make_dirs", { path: final_dir });
-            await invoke("shizuku_unzip", { zip: temp_path, dest: `${final_dir}/${name}` });
-            await invoke("shizuku_delete", { path: temp_path });
+            if (dlpvar.is_a_zip) {
+                status = "Unzipping...";
+                await invoke("shizuku_make_dirs", { path: final_dir });
+                await invoke("shizuku_unzip", { zip: temp_path, dest: `${final_dir}/${name}` });
+                await invoke("shizuku_delete", { path: temp_path });
+            }
 
             percent = 100;
             status = "Done.";
@@ -78,9 +85,9 @@
             status = "Failed.";
             errorPopup({
                 active: true,
-                action: "Load GameBanana mod",
-                what_happened: "Could be a HTTP error.",
-                what_should_happen: "Fetch GameBanana's API for the mod listing.",
+                action: "Downloading",
+                what_happened: "Could be a HTTP error, or network error.",
+                what_should_happen: `Download the url ${dlpvar.url}`,
                 error_log: e
             })
         } finally {
